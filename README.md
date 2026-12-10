@@ -13,7 +13,7 @@ python3 -m http.server 8080
 ## Estrutura
 
 ```
-index.html        marcação e conteúdo (textos vêm de copy.md)
+index.html        marcação e conteúdo (o texto aprovado está em copy.md)
 styles.css        tokens, componentes e responsivo
 script.js         menu mobile, revelação ao rolar, progresso e etapas
 assets/img/       logos otimizados, favicon, imagem de compartilhamento e ícone do WhatsApp

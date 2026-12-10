@@ -300,10 +300,32 @@ mark {
   max-width: 20em;
 }
 
+/* ---------- 10b. Quem está por trás ---------- */
+.trio {
+  margin-top: clamp(48px, 6vw, 88px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 2.5vw, 40px);
+}
+.trio li {
+  border-top: var(--rule) solid var(--text);
+  padding: 24px 0 32px; display: grid; gap: 14px; align-content: start;
+}
+.trio h3 {
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.015em;
+  font-size: clamp(26px, 3vw, 44px); line-height: 1.05;
+}
+.trio p { color: var(--text-2); max-width: 24em; }
+.trio .trio-now { background: var(--text); color: var(--surface); padding-inline: clamp(20px, 2.4vw, 32px); }
+.trio .trio-now p { color: var(--surface); }
+.statement {
+  margin-top: clamp(36px, 5vw, 64px); max-width: 26em;
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em;
+  font-size: clamp(22px, 2.8vw, 40px); line-height: 1.2;
+}
+
 /* ---------- 11. Prova ---------- */
 .marquee {
   overflow: hidden; margin-top: clamp(48px, 6vw, 88px);
-  border-block: var(--rule) solid var(--ink);
+  border-block: var(--rule) solid var(--text);
 }
 .marquee-track {
   display: flex; width: max-content;
@@ -317,7 +339,7 @@ mark {
   font-size: clamp(28px, 4.6vw, 68px);
 }
 .marquee-track li::after {
-  content: ""; width: .32em; height: .32em; border: 4px solid var(--ink); border-radius: 50%;
+  content: ""; width: .32em; height: .32em; border: 4px solid var(--text); border-radius: 50%;
   margin-left: clamp(36px, 5vw, 80px); flex: none;
 }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -330,7 +352,7 @@ mark {
 .sectors p { color: var(--text-2); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .chips li {
-  border: 3px solid var(--ink); padding: 8px 16px;
+  border: 3px solid var(--text); padding: 8px 16px;
   font-family: var(--font-display); font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .03em;
 }
 
@@ -343,19 +365,19 @@ mark {
 .step { position: relative; padding-top: 64px; }
 .step::before { /* trecho da linha até o próximo nó */
   content: ""; position: absolute; top: 12px; left: 30px; right: -32px; height: 6px;
-  background: rgba(255, 255, 255, .22); transition: background-color .5s ease;
+  background: rgba(128, 128, 128, .35); background: color-mix(in srgb, var(--text) 20%, transparent); transition: background-color .5s ease;
 }
 .step:last-child::before { display: none; }
-.step.is-done::before { background: var(--paper); }
+.step.is-done::before { background: var(--text); }
 
 .step-node {
   position: absolute; top: 0; left: 0; width: 30px; height: 30px;
-  border: 6px solid var(--paper); border-radius: 50%; background: var(--ink);
+  border: 6px solid var(--text); border-radius: 50%; background: var(--surface);
   transition: background-color .4s ease, border-color .4s ease;
 }
 .step.is-current .step-node { background: var(--orange); border-color: var(--orange); }
 
-.step-num { display: block; color: var(--gray); font-weight: 500; font-size: 15px; margin-bottom: 10px; }
+.step-num { display: block; color: var(--text-2); font-weight: 500; font-size: 15px; margin-bottom: 10px; }
 .step h3 {
   font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: -.01em;
   font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1; margin-bottom: 14px;
@@ -368,7 +390,7 @@ mark {
   margin-top: clamp(40px, 5vw, 72px);
 }
 .final-bottom .lead { max-width: 28em; }
-.circuit-end { width: 100%; max-width: 920px; height: auto; margin-top: clamp(56px, 7vw, 104px); color: var(--ink); overflow: visible; }
+.circuit-end { width: 100%; max-width: 920px; height: auto; margin-top: clamp(56px, 7vw, 104px); color: var(--text); overflow: visible; }
 .ce-start { fill: var(--surface); }
 
 /* ---------- 14. Rodapé ---------- */
@@ -381,11 +403,12 @@ mark {
 .footer-links a:hover { border-bottom-color: var(--orange); }
 .footer-copy {
   grid-column: 1 / -1; margin-top: 24px; padding-top: 24px;
-  border-top: 2px solid rgba(255, 255, 255, .16);
+  border-top: 2px solid rgba(128, 128, 128, .35);
+  border-top-color: color-mix(in srgb, var(--text) 16%, transparent);
   color: var(--text-2); font-size: 15px;
 }
 .footer-copy a { text-decoration: none; }
-.footer-copy a:hover { color: var(--paper); }
+.footer-copy a:hover { color: var(--text); }
 
 /* ---------- 15. WhatsApp flutuante ---------- */
 .whatsapp-float {
@@ -441,6 +464,7 @@ mark {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
   .step:nth-child(2)::before { display: none; }
   .pain-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
 @media (max-width: 860px) {

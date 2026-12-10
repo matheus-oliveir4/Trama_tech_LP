@@ -67,6 +67,7 @@
     '.solution .title', '.solution .split > *',
     '.services .title', '.services .section-lead', '.service',
     '.outcomes .title', '.outcome-list li',
+    '.about .title', '.trio li', '.statement',
     '.proof .split > *', '.sectors > *',
     '.process .title', '.step',
     '.final-cta .display', '.final-bottom > *',
