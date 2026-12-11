@@ -437,7 +437,8 @@ mark {
 .draw .dg-lines path:nth-child(3) { animation-delay: .2s; }
 .draw .dg-lines path:nth-child(4) { animation-delay: .3s; }
 .draw .dg-lines path:nth-child(5) { animation-delay: .4s; }
-.draw .dg-lines path:nth-child(6) { animation-delay: 1s; }
+.draw .dg-lines path:nth-child(6) { animation-delay: .5s; }
+.draw .dg-lines path:nth-child(7) { animation-delay: 1s; }
 .draw .dg-node, .draw .dg-core, .draw .dg-labels, .draw .cs-start { animation: fade .6s ease .3s forwards; }
 .draw .dg-out, .draw .cs-end { animation: pop .5s cubic-bezier(.2, 1.4, .4, 1) 1.5s forwards; transform-box: fill-box; transform-origin: center; }
 
